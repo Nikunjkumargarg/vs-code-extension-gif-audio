@@ -1,0 +1,101 @@
+{
+  "name": "code-reactions",
+  "displayName": "Code Reactions",
+  "description": "Celebrate your code wins and commiserate failures with animated sticker GIFs and sound effects! 🎉",
+  "version": "1.0.0",
+  "publisher": "YOUR_PUBLISHER_ID",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/code-reactions"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "gif",
+    "sticker",
+    "reactions",
+    "celebration",
+    "fun",
+    "audio",
+    "sound",
+    "execution",
+    "code",
+    "developer"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeReactions.testSuccess",
+        "title": "Code Reactions: Test Success"
+      },
+      {
+        "command": "codeReactions.testFailure",
+        "title": "Code Reactions: Test Failure"
+      }
+    ],
+    "configuration": {
+      "title": "Code Reactions",
+      "properties": {
+        "codeReactions.successGifUrl": {
+          "type": "string",
+          "default": "success.gif",
+          "description": "Local file path (relative to stickers folder) or URL of the GIF to show on successful execution. Examples: 'success.gif', 'success-cat.gif', or 'https://media.giphy.com/media/...'"
+        },
+        "codeReactions.failureGifUrl": {
+          "type": "string",
+          "default": "failure.gif",
+          "description": "Local file path (relative to stickers folder) or URL of the GIF to show on failed execution. Examples: 'failure.gif', 'failure-cat.gif', or 'https://media.giphy.com/media/...'"
+        },
+        "codeReactions.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the extension"
+        },
+        "codeReactions.displayDuration": {
+          "type": "number",
+          "default": 3000,
+          "description": "Duration in milliseconds to display the GIF (0 = until manually closed)"
+        },
+        "codeReactions.failureAudioUrl": {
+          "type": "string",
+          "default": "failure.mp3",
+          "description": "Local file path (relative to audio folder) or URL of the audio file to play on failed execution. Examples: 'failure.mp3', 'sad-sound.wav', or 'https://example.com/sound.mp3'"
+        },
+        "codeReactions.successAudioUrl": {
+          "type": "string",
+          "default": "success.mp3",
+          "description": "Local file path (relative to audio folder) or URL of the audio file to play on successful execution. Examples: 'success.mp3', 'celebration.wav', or 'https://example.com/sound.mp3'"
+        },
+        "codeReactions.enableAudio": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable audio playback on success and failure"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.39.2",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

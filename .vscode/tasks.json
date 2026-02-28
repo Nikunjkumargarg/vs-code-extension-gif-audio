@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Test Success - Run test-script.js",
+            "type": "shell",
+            "command": "node",
+            "args": ["test-script.js"],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Test Failure - Run test-script-fail.js",
+            "type": "shell",
+            "command": "node",
+            "args": ["test-script-fail.js"],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        }
+    ]
+}
